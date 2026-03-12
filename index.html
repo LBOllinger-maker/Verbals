@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verbals — Gerunds, Infinitives & Participles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --cream: #ede8dc;
+    --gerund-hue: #c84b31;
+    --gerund-light: #f9ede9;
+    --infinitive-hue: #2563a8;
+    --infinitive-light: #e8f0fb;
+    --participle-hue: #2d7a4f;
+    --participle-light: #e8f5ee;
+    --accent: #e8a020;
+    --muted: #6b6659;
+    --rule: #d4cec4;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.03) 40px,
+      rgba(255,255,255,0.03) 41px
+    );
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    position: relative;
+  }
+  header h1 span { color: var(--paper); }
+  header p {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    opacity: 0.7;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+    position: relative;
+  }
+
+  /* ── Nav Pills ── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem;
+    background: var(--cream);
+    border-bottom: 1px solid var(--rule);
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: 2px solid transparent;
+  }
+  nav a.g { background: var(--gerund-light); color: var(--gerund-hue); border-color: var(--gerund-hue); }
+  nav a.i { background: var(--infinitive-light); color: var(--infinitive-hue); border-color: var(--infinitive-hue); }
+  nav a.p { background: var(--participle-light); color: var(--participle-hue); border-color: var(--participle-hue); }
+  nav a:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+
+  /* ── Main container ── */
+  main { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* ── Section headers ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 3px solid;
+  }
+  .section-header .badge {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .section-header p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    font-weight: 400;
+  }
+  .gerund-section .section-header { border-color: var(--gerund-hue); }
+  .gerund-section .section-header .badge { background: var(--gerund-hue); }
+  .gerund-section .section-header h2 { color: var(--gerund-hue); }
+  .infinitive-section .section-header { border-color: var(--infinitive-hue); }
+  .infinitive-section .section-header .badge { background: var(--infinitive-hue); }
+  .infinitive-section .section-header h2 { color: var(--infinitive-hue); }
+  .participle-section .section-header { border-color: var(--participle-hue); }
+  .participle-section .section-header .badge { background: var(--participle-hue); }
+  .participle-section .section-header h2 { color: var(--participle-hue); }
+
+  /* ── Info cards ── */
+  .card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--rule);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  .card ul { padding-left: 1.25rem; }
+  .card li { margin-bottom: 0.4rem; line-height: 1.6; font-size: 0.95rem; }
+
+  /* ── Formula box ── */
+  .formula {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'DM Mono', monospace;
+    font-size: 1rem;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    margin: 0.5rem 0 1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  /* ── Notes fill-in ── */
+  .notes-section {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--rule);
+  }
+  .notes-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--rule);
+  }
+
+  /* ── Answer words (filled in) ── */
+  .answer-word {
+    font-weight: 700;
+    padding: 0 3px;
+    border-radius: 3px;
+  }
+  .answer-word.g { color: var(--gerund-hue); background: var(--gerund-light); }
+  .answer-word.i { color: var(--infinitive-hue); background: var(--infinitive-light); }
+  .answer-word.p { color: var(--participle-hue); background: var(--participle-light); }
+
+  /* ── Function rows ── */
+  .func-row { margin-bottom: 1.1rem; }
+  .func-label-line { font-size: 0.92rem; line-height: 1.65; margin-bottom: 0.4rem; }
+
+  /* ── Example sentences ── */
+  .example-sentence {
+    background: white;
+    border-left: 4px solid;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .gerund-section .example-sentence { border-color: var(--gerund-hue); }
+  .infinitive-section .example-sentence { border-color: var(--infinitive-hue); }
+  .participle-section .example-sentence { border-color: var(--participle-hue); }
+
+  /* ── Verbal markup — no wavy lines ── */
+  /* Single gerund word: colored + solid underline */
+  em.verbal { font-style: normal; font-weight: 700; }
+  em.verbal.g { color: var(--gerund-hue); text-decoration: underline 2px solid var(--gerund-hue); }
+  em.verbal.i { color: var(--infinitive-hue); text-decoration: underline 2px solid var(--infinitive-hue); }
+  em.verbal.p { color: var(--participle-hue); text-decoration: underline 2px solid var(--participle-hue); }
+
+  /* Gerund PHRASE: bracket wrapper around the whole phrase */
+  .gphrase {
+    font-weight: 700;
+    color: var(--gerund-hue);
+    background: var(--gerund-light);
+    border: 2px solid var(--gerund-hue);
+    border-radius: 4px;
+    padding: 1px 6px;
+    display: inline;
+  }
+  .gphrase em.verbal.g {
+    /* the gerund word inside the phrase gets extra underline */
+    text-decoration: underline 2px solid var(--gerund-hue);
+  }
+  .iphrase {
+    font-weight: 700;
+    color: var(--infinitive-hue);
+    background: var(--infinitive-light);
+    border: 2px solid var(--infinitive-hue);
+    border-radius: 4px;
+    padding: 1px 6px;
+    display: inline;
+  }
+  .pphrase {
+    font-weight: 700;
+    color: var(--participle-hue);
+    background: var(--participle-light);
+    border: 2px solid var(--participle-hue);
+    border-radius: 4px;
+    padding: 1px 6px;
+    display: inline;
+  }
+
+  /* Legend key */
+  .verbal-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0.75rem 0 1.25rem;
+    font-size: 0.8rem;
+  }
+  .verbal-key-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--muted);
+  }
+
+  /* ── Function cards ── */
+  .function-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .func-card {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    font-size: 0.9rem;
+  }
+  .func-card .func-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .func-card .func-example {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-top: 0.25rem;
+  }
+  .func-card .func-example em { font-style: normal; font-weight: 700; }
+
+  /* ── Caution / note boxes ── */
+  .note-box {
+    background: #fff9ec;
+    border: 1px solid #f0d070;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 0.75rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .note-box strong { color: #9a6600; }
+
+  /* ── Rule comparison ── */
+  .rule-box {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule);
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .rule-box .rule-num {
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+  }
+
+  /* ── Practice exercises ── */
+  .practice-block {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border: 1px solid var(--rule);
+  }
+  .practice-block h3 {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .practice-block .directions {
+    font-size: 0.875rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+  .practice-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: flex-start;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .practice-item:last-of-type { border-bottom: none; }
+  .practice-item .num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-shrink: 0;
+    padding-top: 2px;
+    width: 1.25rem;
+  }
+  .practice-item input[type="text"] {
+    border: none;
+    border-bottom: 2px solid #d4cec4;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 1px 4px;
+    min-width: 180px;
+    outline: none;
+    transition: border-color 0.2s;
+    color: var(--ink);
+  }
+  .practice-item input[type="text"]:focus { border-color: var(--accent); }
+  .practice-item input[type="text"].correct { border-color: #2d7a4f; color: #2d7a4f; background: #e8f5ee; }
+  .practice-item input[type="text"].incorrect { border-color: var(--gerund-hue); color: var(--gerund-hue); background: #fef2ee; }
+
+  .answer-reveal {
+    font-size: 0.8rem;
+    color: #2d7a4f;
+    font-weight: 600;
+    display: none;
+    margin-left: 0.5rem;
+  }
+
+  /* ── Part-of-speech definition chips ── */
+  .def-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.6rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .def-chip {
+    background: white;
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--gerund-hue);
+    border-radius: 0 8px 8px 0;
+    padding: 0.65rem 0.9rem;
+  }
+  .def-chip .def-term {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gerund-hue);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .def-chip .def-body {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .def-chip .def-ask {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    display: block;
+  }
+
+  /* ── Practice links section ── */
+  .practice-links-section {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin: 2rem 0 1rem;
+  }
+  .practice-links-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+    color: var(--accent);
+  }
+  .practice-links-section p.sub {
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-bottom: 1.25rem;
+  }
+  .link-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 0.75rem;
+  }
+  .link-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    color: var(--paper);
+    display: block;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .link-card:hover {
+    background: rgba(255,255,255,0.13);
+    transform: translateY(-2px);
+  }
+  .link-card .lc-site {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .link-card .lc-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+  .link-card .lc-desc {
+    font-size: 0.8rem;
+    opacity: 0.65;
+    line-height: 1.4;
+  }
+  .link-card .lc-arrow {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    opacity: 0.5;
+  }
+
+  /* ── Divider ── */
+  hr.section-divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 2.5rem 0;
+  }
+
+  /* ── Scroll anchor offsets ── */
+  .anchor-target { scroll-margin-top: 80px; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--rule);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .function-grid { grid-template-columns: 1fr 1fr; }
+    .fill-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span>Verbals:</span> <span style="color:#c84b31">Gerunds</span>, <span style="color:#2563a8">Infinitives</span> &amp; <span style="color:#2d7a4f">Participles</span></h1>
+  <p>Notes, examples &amp; practice resources for all three verbal types</p>
+</header>
+
+<nav>
+  <a href="#gerunds" class="g">① Gerunds</a>
+  <a href="#infinitives" class="i">② Infinitives</a>
+  <a href="#participles" class="p">③ Participles</a>
+  <a href="#practice-links" style="background:#e8a020;color:#1a1a2e;border-color:#e8a020;">④ Practice Online</a>
+</nav>
+
+<main>
+
+  <!-- ═══════════════════════════════ INTRO ═══════════════════════════════ -->
+  <section style="max-width:900px;margin:0 auto 0;padding:2rem 2rem 0;">
+    <div class="card">
+      <h3>What Is a Verbal?</h3>
+      <p style="font-size:0.95rem;line-height:1.7;margin-bottom:0.75rem;">A <strong>verbal</strong> is a word that looks like a verb but functions as a different part of speech. There are three types: <strong>gerunds</strong>, <strong>infinitives</strong>, and <strong>participles</strong>.</p>
+      <ul style="margin-bottom:1.25rem;">
+        <li><strong>Gerund</strong> → functions as a <em>noun</em></li>
+        <li><strong>Infinitive</strong> → functions as a noun, adjective, or adverb</li>
+        <li><strong>Participle</strong> → functions as an <em>adjective</em></li>
+      </ul>
+
+      <hr style="border:none;border-top:1px solid var(--rule);margin-bottom:1.25rem;">
+
+      <h3 style="margin-bottom:0.6rem;">What Is a Verbal Phrase?</h3>
+      <p style="font-size:0.95rem;line-height:1.7;margin-bottom:0.75rem;">A <strong>verbal phrase</strong> is the verbal <em>plus</em> any words that belong to it — its objects, complements, and modifiers. The whole phrase together acts as a single part of speech (noun, adjective, or adverb), just like the verbal alone would.</p>
+
+      <div style="background:var(--cream);border-radius:8px;padding:1rem 1.1rem;margin-bottom:1rem;">
+        <p style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:0.6rem;">What gets included in the phrase?</p>
+        <ul style="font-size:0.9rem;line-height:1.8;">
+          <li><strong>Objects</strong> — nouns the verbal acts on <span style="color:var(--muted);font-size:0.85rem;">(e.g., <em>"reading <u>the menu</u>"</em> — "the menu" is the object)</span></li>
+          <li><strong>Complements</strong> — words that complete the verbal's meaning <span style="color:var(--muted);font-size:0.85rem;">(e.g., <em>"to become <u>a doctor</u>"</em>)</span></li>
+          <li><strong>Modifiers</strong> — adjectives, adverbs, or prepositional phrases that describe or limit the verbal <span style="color:var(--muted);font-size:0.85rem;">(e.g., <em>"running <u>quickly through the park</u>"</em>)</span></li>
+        </ul>
+      </div>
+
+      <div style="background:var(--cream);border-radius:8px;padding:1rem 1.1rem;margin-bottom:0.5rem;">
+        <p style="font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:var(--muted);margin-bottom:0.6rem;">How do you know where the phrase stops?</p>
+        <p style="font-size:0.9rem;line-height:1.7;margin-bottom:0.6rem;">The phrase ends when you hit a word that no longer belongs to the verbal — usually the main verb of the sentence, or a word that starts a new clause or idea. Ask yourself: <em>"Is this word still describing or completing the verbal, or does it belong to the rest of the sentence?"</em></p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.6rem;margin-top:0.75rem;">
+          <div style="background:white;border-radius:6px;padding:0.75rem 0.9rem;border:1px solid var(--rule);font-size:0.88rem;line-height:1.6;">
+            <span style="display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--gerund-hue);margin-bottom:0.3rem;">Gerund Phrase</span>
+            <span class="gphrase"><em class="verbal g">Studying</em> for final exams</span> <strong>is</strong> a challenge.
+            <span style="display:block;color:var(--muted);font-size:0.78rem;margin-top:0.35rem;">Phrase stops at "is" — that's the sentence's main verb, not part of the gerund.</span>
+          </div>
+          <div style="background:white;border-radius:6px;padding:0.75rem 0.9rem;border:1px solid var(--rule);font-size:0.88rem;line-height:1.6;">
+            <span style="display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--infinitive-hue);margin-bottom:0.3rem;">Infinitive Phrase</span>
+            She wanted <span class="iphrase"><em class="verbal i">to finish</em> her homework before dinner</span>.
+            <span style="display:block;color:var(--muted);font-size:0.78rem;margin-top:0.35rem;">Phrase ends at the period — "before dinner" modifies <em>finish</em>, so it stays inside.</span>
+          </div>
+          <div style="background:white;border-radius:6px;padding:0.75rem 0.9rem;border:1px solid var(--rule);font-size:0.88rem;line-height:1.6;">
+            <span style="display:block;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--participle-hue);margin-bottom:0.3rem;">Participial Phrase</span>
+            <span class="pphrase"><em class="verbal p">Exhausted</em> from the long race</span>, she <strong>collapsed</strong> onto the bench.
+            <span style="display:block;color:var(--muted);font-size:0.78rem;margin-top:0.35rem;">Phrase ends at the comma — "she collapsed" is the main clause.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ GERUNDS ═══════════════════════════════ -->
+  <section class="gerund-section anchor-target" id="gerunds">
+    <div class="section-header">
+      <div class="badge">G</div>
+      <div>
+        <h2>Gerunds &amp; Gerund Phrases</h2>
+        <p>Use the slideshow alongside these notes</p>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="notes-section">
+      <h3>📝 Notes — Gerunds</h3>
+
+      <p style="font-size:0.9rem;margin-bottom:0.75rem;line-height:1.6;">A gerund is a verb form that ends in <strong>–ing</strong> and always functions as a <strong>noun</strong>. A <strong>gerund phrase</strong> includes the gerund plus any modifiers and complements.</p>
+
+      <div class="formula">verb + –ing &nbsp;=&nbsp; gerund (noun)</div>
+
+      <p style="font-size:0.85rem;color:var(--muted);margin:0.5rem 0 1rem;">Examples: <em>snoring, playing, laughing, swimming, traveling</em></p>
+
+      <!-- Grammar term definitions -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-bottom:0.75rem;">📖 Grammar Terms: Quick Definitions</h3>
+        <div class="def-grid">
+          <div class="def-chip">
+            <span class="def-term">Subject</span>
+            <span class="def-body">The noun (or pronoun) that the sentence is <em>about</em> — it performs or receives the main verb's action.</span>
+            <span class="def-ask">Ask: <strong>Who or what</strong> is the sentence about?</span>
+          </div>
+          <div class="def-chip">
+            <span class="def-term">Direct Object</span>
+            <span class="def-body">The noun that directly <em>receives</em> the action of an action verb.</span>
+            <span class="def-ask">Ask: [Subject] + [verb] + <strong>what or whom?</strong></span>
+          </div>
+          <div class="def-chip">
+            <span class="def-term">Predicate Nominative</span>
+            <span class="def-body">A noun that follows a <em>linking verb</em> and renames or re-identifies the subject. Also called a subject complement.</span>
+            <span class="def-ask">Ask: [Subject] + [linking verb] + <strong>who or what?</strong> (the answer = the same thing as the subject)</span>
+          </div>
+          <div class="def-chip">
+            <span class="def-term">Indirect Object</span>
+            <span class="def-body">The noun that tells <em>to whom</em> or <em>for what</em> the action is done. Sits between the verb and the direct object.</span>
+            <span class="def-ask">Ask: [Subject] + [verb] + [DO] + <strong>to/for whom or what?</strong></span>
+          </div>
+          <div class="def-chip">
+            <span class="def-term">Object of a Preposition</span>
+            <span class="def-body">The noun that follows a preposition (<em>for, by, after, about, in, of…</em>) to complete a prepositional phrase.</span>
+            <span class="def-ask">Find the preposition, then ask: <strong>what noun follows it?</strong></span>
+          </div>
+          <div class="def-chip">
+            <span class="def-term">Appositive</span>
+            <span class="def-body">A noun or noun phrase placed right next to another noun to <em>rename</em>, identify, or explain it. Usually set off by commas.</span>
+            <span class="def-ask">Look for a noun immediately following another noun that gives more info about it.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual key -->
+      <div class="verbal-key">
+        <span class="verbal-key-item"><em class="verbal g">gerund</em> &nbsp;= single gerund word (underlined)</span>
+        <span class="verbal-key-item"><span class="gphrase"><em class="verbal g">gerund</em> phrase words</span> &nbsp;= full gerund phrase (boxed)</span>
+      </div>
+
+      <!-- Function 1: Subject -->
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #1 — Subject:</strong> Gerunds can function as the <strong class="answer-word g">subject</strong> of the sentence — the noun that the verb is about.</div>
+        <div class="example-sentence"><span class="gphrase"><em class="verbal g">Studying</em> for final exams</span> is quite a challenge.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.3rem;">What is quite a challenge? → <em>Studying for final exams</em> (subject)</span>
+        </div>
+      </div>
+
+      <!-- Function 2: Direct Object -->
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #2 — Direct Object:</strong> Gerunds can function as <strong class="answer-word g">direct objects</strong> — the noun that receives the action of the verb. Ask: <em>[Subject] + [verb] + what/whom?</em></div>
+        <div class="example-sentence">Jackson loves <span class="gphrase"><em class="verbal g">hunting</em> deer and pheasants</span>.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.3rem;">Jackson loves <em>what?</em> → <em>hunting deer and pheasants</em> (direct object)</span>
+        </div>
+      </div>
+
+      <!-- Function 3: Predicate Nominative -->
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #3 — Predicate Nominative:</strong> Gerunds can function as <strong class="answer-word g">predicate nominatives</strong> — a noun that follows a linking verb and renames or re-identifies the subject. Ask: <em>[Subject] + [linking verb] + what?</em></div>
+        <div class="example-sentence">My favorite hobby is <em class="verbal g">reading</em>.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.3rem;">My hobby is <em>what?</em> → <em>reading</em> renames "hobby" (predicate nominative)</span>
+        </div>
+      </div>
+
+      <!-- Function 4: Indirect Object -->
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #4 — Indirect Object:</strong> Gerunds can function as <strong class="answer-word g">indirect objects</strong> — the noun that tells <em>to whom</em> or <em>for what</em> the action of the verb is done. It comes between the verb and the direct object.</div>
+        <div class="example-sentence">On vacation, we gave <em class="verbal g">rock climbing</em> a try.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.3rem;">We gave a try <em>to what?</em> → <em>rock climbing</em> (indirect object) · "a try" is the direct object</span>
+        </div>
+      </div>
+
+      <!-- Function 5: Object of Preposition -->
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #5 — Object of a Preposition:</strong> Gerunds can function as <strong class="answer-word g">objects of prepositions</strong> — the noun that follows a preposition (words like <em>for, by, before, after, in, of, about</em>) to complete a prepositional phrase.</div>
+        <div class="example-sentence">My dad reprimanded me <strong>for</strong> <span class="gphrase"><em class="verbal g">lying</em> to him</span>.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.3rem;">"for" is the preposition → <em>lying to him</em> is its object (object of preposition)</span>
+        </div>
+      </div>
+
+      <!-- Function 6: Appositive -->
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #6 — Appositive:</strong> Gerunds can function as <strong class="answer-word g">appositives</strong> — a noun (or noun phrase) placed next to another noun to rename, identify, or explain it. Usually set off by commas.</div>
+        <div class="example-sentence">Genealogy, <span class="gphrase"><em class="verbal g">exploring</em> one's family roots</span>, requires historical research.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.3rem;"><em>exploring one's family roots</em> renames "genealogy" (appositive)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- IMPORTANT REMINDER -->
+    <div class="note-box">
+      <strong>⚠️ Remember:</strong> Gerunds are <strong>nouns</strong>, NOT verbs, even though they end in –ing! If you can replace the –ing word with a regular noun and the sentence still makes sense, it's a gerund.<br>
+      <em style="font-size:0.85rem;color:var(--muted);">Example: "Swimming is fun." → "Exercise is fun." ✓ It's a gerund!</em>
+    </div>
+
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════ INFINITIVES ═══════════════════════════════ -->
+  <section class="infinitive-section anchor-target" id="infinitives">
+    <div class="section-header">
+      <div class="badge">I</div>
+      <div>
+        <h2>Infinitives &amp; Infinitive Phrases</h2>
+        <p>Use the slideshow alongside these notes</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Definition</h3>
+      <p style="font-size:0.95rem;line-height:1.7;margin-bottom:0.5rem;">An <strong>infinitive</strong> is a type of verbal formed with <em>to</em> + a verb. It can function as a noun, adjective, or adverb.</p>
+      <div class="formula">to + verb &nbsp;=&nbsp; infinitive</div>
+      <p style="font-size:0.85rem;color:var(--muted);">Examples from literature: <em>"To be, or not to be"</em> (Hamlet) · <em>To Kill a Mockingbird</em> · <em>"To boldly go"</em> (Star Trek)</p>
+    </div>
+
+    <div class="notes-section">
+      <h3>📝 Notes — Infinitives</h3>
+
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #1 — Subject:</strong> Ask <strong class="answer-word i">what</strong> + the verb? The infinitive is the answer.</div>
+        <div class="example-sentence"><em class="verbal i">To leave</em> seemed foolish when a hurricane was on the way.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.25rem;">What seemed foolish? → <em>leaving / to leave</em></span></div>
+      </div>
+
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #2 — Direct Object:</strong> The infinitive follows an <strong class="answer-word i">action verb</strong>.</div>
+        <div class="example-sentence">The Cubs wanted <em class="verbal i">to win</em> the World Series.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.25rem;">The Cubs wanted <em>what?</em></span></div>
+      </div>
+
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #3 — Subject Complement:</strong> The infinitive follows a <strong class="answer-word i">linking verb</strong>.</div>
+        <div class="example-sentence">Her goal is <em class="verbal i">to ace</em> the final exam.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.25rem;">Her goal is <em>what?</em></span></div>
+      </div>
+
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #4 — Adjective:</strong> The infinitive describes a <strong class="answer-word i">noun</strong>.</div>
+        <div class="example-sentence">She lacked the desire <em class="verbal i">to study</em>.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.25rem;">Describes the noun "desire"</span></div>
+      </div>
+
+      <div class="func-row">
+        <div class="func-label-line"><strong>Function #5 — Adverb:</strong> The infinitive describes a verb or adjective, often answering <strong class="answer-word i">why</strong>.</div>
+        <div class="example-sentence">We should practice <em class="verbal i">to improve</em>.
+          <span style="font-size:0.8rem;color:var(--muted);display:block;margin-top:0.25rem;">Why should we practice?</span></div>
+      </div>
+    </div>
+
+    <!-- CAUTION -->
+    <div class="note-box">
+      <strong>⚠️ Caution:</strong> Don't confuse infinitives with prepositional phrases — both can start with <em>to</em>!<br>
+      <span style="font-size:0.875rem;">
+        <strong>Infinitive</strong> = <code>to + verb</code> → <em>"I want <u>to run</u>."</em><br>
+        <strong>Preposition</strong> = <code>to + noun/pronoun</code> → <em>"I went <u>to the store</u>."</em>
+      </span>
+    </div>
+
+    <!-- Infinitive Phrase -->
+    <div class="card">
+      <h3>Infinitive Phrase</h3>
+      <div class="formula">to + verb + modifiers</div>
+      <div class="example-sentence" style="border-color:var(--infinitive-hue)">We tried <em class="verbal i">to arrive on time</em>.</div>
+      <div class="example-sentence" style="border-color:var(--infinitive-hue)">Sally wanted <em class="verbal i">to give me a present</em>.</div>
+    </div>
+
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ═══════════════════════════════ PARTICIPLES ═══════════════════════════════ -->
+  <section class="participle-section anchor-target" id="participles">
+    <div class="section-header">
+      <div class="badge">P</div>
+      <div>
+        <h2>Participles &amp; Participial Phrases</h2>
+        <p>Use the slideshow alongside these notes</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Definition</h3>
+      <ul>
+        <li>A <strong>participle</strong> is a verbal used as an <strong>adjective</strong> — it modifies nouns or pronouns</li>
+        <li>Present participles end in <strong>–ing</strong></li>
+        <li>Past participles end in <strong>–ed, –en, –d, –t, –n, or –ne</strong> (e.g., <em>learned, bitten, shaved, burnt, shown, gone</em>)</li>
+        <li>A <strong>participial phrase</strong> = participle + modifiers/complements → still functions as an adjective</li>
+      </ul>
+    </div>
+
+    <div class="notes-section">
+      <h3>📝 Notes — Participles</h3>
+
+      <div class="func-row">
+        <div class="func-label-line"><strong>Placement Rule:</strong> Place the participial phrase as close to the <strong class="answer-word p">noun it modifies</strong> as possible. If the noun isn't clearly stated, the phrase becomes a <strong class="answer-word p">dangling modifier</strong>.</div>
+        <div class="example-sentence" style="border-color:var(--gerund-hue)"><strong>❌ Dangling:</strong> <em>Carrying a heavy basket of laundry,</em> her foot missed the step. <span style="font-size:0.8rem;color:var(--muted)">(Who was carrying it? A foot can't carry laundry.)</span></div>
+        <div class="example-sentence" style="border-color:var(--participle-hue)"><strong>✓ Correct:</strong> <em class="verbal p">Carrying a heavy basket of laundry,</em> she missed the step and fell down.</div>
+      </div>
+
+      <p style="font-size:0.9rem;font-weight:600;margin:1rem 0 0.5rem;">Punctuation Rules:</p>
+
+      <div class="rule-box">
+        <span class="rule-num">RULE 1 — Beginning of sentence</span>
+        Place a <strong class="answer-word p">comma after</strong> the participial phrase.
+        <div class="example-sentence" style="border-color:var(--participle-hue);margin-top:0.5rem">
+          <em class="verbal p">Pulling into the restaurant parking lot,</em> I saw that it was closed.
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-num">RULE 2 — Middle of sentence, nonessential</span>
+        If the phrase is <strong class="answer-word p">nonessential</strong> (extra information, not needed to identify the noun), set it off with <strong class="answer-word p">commas on both sides</strong>.
+        <div class="example-sentence" style="border-color:var(--participle-hue);margin-top:0.5rem">
+          Mandy, <em class="verbal p">sweeping the sidewalk,</em> yelled at her dog.
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-num">RULE 3 — Middle of sentence, essential</span>
+        If the phrase is <strong class="answer-word p">essential</strong> to meaning (identifies <em>which</em> one), <strong class="answer-word p">no commas</strong>.
+        <div class="example-sentence" style="border-color:var(--participle-hue);margin-top:0.5rem">
+          The student <em class="verbal p">studying abroad in Europe</em> is immersing herself in new experiences.
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-num">RULE 4 — End of sentence</span>
+        Use a <strong class="answer-word p">comma before</strong> the phrase if it modifies an earlier word. <strong class="answer-word p">No comma</strong> if it directly follows the word it modifies.
+        <div class="example-sentence" style="border-color:var(--participle-hue);margin-top:0.5rem">
+          The children waited for Santa nervously, <em class="verbal p">concerned he would eat all their milk and cookies.</em>
+        </div>
+        <div class="example-sentence" style="border-color:var(--participle-hue);margin-top:0.5rem">
+          The children watched Santa <em class="verbal p">sliding down the chimney.</em>
+        </div>
+      </div>
+    </div>
+
+    <!-- Literature examples -->
+    <div class="card">
+      <h3>Examples from Literature</h3>
+      <div class="example-sentence" style="border-color:var(--participle-hue)">"The great fish moved silently through the night water, <em class="verbal p">propelled by short sweeps of its crescent tail.</em>" — Peter Benchley, <em>Jaws</em></div>
+      <div class="example-sentence" style="border-color:var(--participle-hue)">"He moved ahead more quickly now, <em class="verbal p">dragging his heels a little in the fine dust.</em>" — John Steinbeck, <em>The Grapes of Wrath</em></div>
+    </div>
+
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ═══════════ QUICK-REFERENCE COMPARISON ═══════════ -->
+  <section class="anchor-target" id="compare">
+    <div class="section-header" style="border-color:var(--accent);">
+      <div class="badge" style="background:var(--accent);font-size:1.3rem;">⚡</div>
+      <div>
+        <h2 style="color:var(--accent);">Quick Reference: All Three Verbals</h2>
+        <p>Compare side-by-side</p>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;margin-top:1rem;">
+      <div class="card" style="border-top:4px solid var(--gerund-hue)">
+        <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gerund-hue)">Gerund</span>
+        <p style="margin-top:0.5rem;font-size:0.9rem;line-height:1.6;"><strong>Form:</strong> verb + –ing<br><strong>Function:</strong> always a noun<br><strong>Positions:</strong> subject, DO, IO, PN, OP, appositive</p>
+        <div class="example-sentence" style="border-color:var(--gerund-hue);font-size:0.85rem"><em class="verbal g">Swimming</em> is great exercise.</div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--infinitive-hue)">
+        <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--infinitive-hue)">Infinitive</span>
+        <p style="margin-top:0.5rem;font-size:0.9rem;line-height:1.6;"><strong>Form:</strong> to + verb<br><strong>Function:</strong> noun, adjective, or adverb<br><strong>Watch out for:</strong> prepositional <em>to</em></p>
+        <div class="example-sentence" style="border-color:var(--infinitive-hue);font-size:0.85rem">She wanted <em class="verbal i">to swim</em> laps.</div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--participle-hue)">
+        <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--participle-hue)">Participle</span>
+        <p style="margin-top:0.5rem;font-size:0.9rem;line-height:1.6;"><strong>Form:</strong> –ing (present) or –ed/–en/etc. (past)<br><strong>Function:</strong> always an adjective<br><strong>Watch out for:</strong> placement / dangling modifiers</p>
+        <div class="example-sentence" style="border-color:var(--participle-hue);font-size:0.85rem">The <em class="verbal p">exhausted</em> swimmer rested.</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ═══════════ PRACTICE ONLINE ═══════════ -->
+  <section class="anchor-target" id="practice-links">
+    <div class="section-header" style="border-color:var(--accent);">
+      <div class="badge" style="background:var(--accent);font-size:1.3rem;">🔗</div>
+      <div>
+        <h2 style="color:var(--accent);">Practice Online</h2>
+        <p>Student-friendly sites to test your skills</p>
+      </div>
+    </div>
+
+    <div class="practice-links-section">
+      <h3>Recommended Grammar Practice Sites</h3>
+      <p class="sub">Both sites are free and cover a wide range of grammar concepts. Use the site menus and search to find lessons and exercises for anything you need extra help with.</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.25rem;">
+        <a href="https://www.khanacademy.org/" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.85rem 1.75rem;background:var(--accent);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;border-radius:2rem;text-decoration:none;transition:opacity 0.2s;"
+           onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          ↗ Khan Academy
+        </a>
+        <a href="https://chompchomp.com/menu.htm" target="_blank" rel="noopener"
+           style="display:inline-flex;align-items:center;gap:0.6rem;padding:0.85rem 1.75rem;background:var(--participle-hue);color:var(--paper);font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;border-radius:2rem;text-decoration:none;transition:opacity 0.2s;"
+           onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          ↗ Grammar Bytes!
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Verbals Interactive Notes · Use the slideshows alongside this page for extra support · © Reading &amp; Writing Haven</p>
+</footer>
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
